@@ -176,6 +176,7 @@
 
 .chat-compositor input[type="text"] {
   flex: 1;
+  min-width: 0; /* sem isso, o input nunca encolhe e empurra o botão Enviar pra fora da tela no mobile */
   border: 1px solid var(--cor-linha-fina-forte);
   border-radius: var(--raio);
   padding: var(--espaco-3);
@@ -204,6 +205,7 @@
 }
 
 .chat-compositor button[type="submit"] {
+  flex-shrink: 0;
   border: none;
   background: var(--cor-acao);
   color: var(--cor-superficie);

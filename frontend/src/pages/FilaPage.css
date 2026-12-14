@@ -8,6 +8,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  row-gap: var(--espaco-2);
   padding: var(--espaco-4) var(--espaco-5);
   background: var(--cor-superficie-elevada);
   border-bottom: 1px solid var(--cor-linha-fina);
@@ -53,6 +55,8 @@
 .fila-topo__usuario {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  row-gap: var(--espaco-2);
   gap: var(--espaco-4);
   font-size: 14px;
   color: var(--cor-tinta-media);
