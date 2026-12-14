@@ -1,0 +1,12 @@
+.rodape-licenca {
+  padding: var(--espaco-3) var(--espaco-5);
+  font-size: 12px;
+  color: var(--cor-tinta-fraca);
+  border-top: 1px solid var(--cor-linha-fina);
+  background: var(--cor-fundo);
+}
+
+.rodape-licenca a {
+  color: var(--cor-tinta-media);
+  text-decoration: underline;
+}

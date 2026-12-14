@@ -1,0 +1,49 @@
+/*
+  Direção: "Mapa de Linhas" (ver /.impeccable/surfaces/frontend.md).
+  Cada setor é uma linha com cor própria, usada só como sinalização
+  funcional (etiqueta, indicador de linha ativa) — nunca como campo
+  decorativo grande. O resto da superfície é neutro (estratégia Restrained).
+*/
+:root {
+  /* Base neutra — papel/porcelana, não branco puro */
+  --cor-fundo: #f6f4ef;
+  --cor-superficie: #fffdf9;
+  --cor-superficie-elevada: #ffffff;
+  --cor-tinta: #16222c;
+  --cor-tinta-media: #4c5a64;
+  /* >=5.3:1 em qualquer superfície do token set (medido via WCAG) — texto
+     real (preview, timestamp, aba inativa, estado vazio) usa isso, nunca
+     só decoração. */
+  --cor-tinta-fraca: #5c6670;
+  --cor-linha-fina: #ddd7cc;
+  --cor-linha-fina-forte: #c6beb0;
+
+  --cor-acao: #16222c;
+  --cor-acao-hover: #0f171e;
+  --cor-perigo: #9a3324;
+  --cor-perigo-fundo: #fbeae6;
+
+  /* Cores de linha por setor — cada uma é a "linha de metrô" do setor */
+  --linha-fiscal: #2d6a4f;
+  --linha-dp: #9c4a1a;
+  --linha-contabil: #1d4e89;
+  --linha-societario: #6a4c93;
+  --linha-financeiro: #a9790a;
+  --linha-irpf: #ad1457;
+  --linha-quero-ser-cliente: #5c6b70;
+  --linha-falar-com-analista: #006d77;
+  --linha-deixar-de-ser-cliente: #7a7368;
+
+  --fonte-texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fonte-dados: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+
+  --raio: 3px;
+
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-5: 24px;
+  --espaco-6: 32px;
+  --espaco-7: 48px;
+}

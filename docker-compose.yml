@@ -1,0 +1,106 @@
+services:
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    # appendonly: sem isso, um restart do Redis apaga qualquer mensagem já
+    # recebida pelo webhook mas ainda não processada pelo worker.
+    command: ["redis-server", "--appendonly", "yes"]
+    networks: [botfiscal]
+    volumes:
+      - redis-data:/data
+
+  # Banco interno EXCLUSIVO da Evolution API (sessão/autenticação do WhatsApp,
+  # multi-device, instâncias). Não é o banco da aplicação — isso continua
+  # sendo só o Supabase. Nosso código nunca toca neste Postgres; nunca exposto.
+  evolution-postgres:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: evolution
+      POSTGRES_PASSWORD: ${EVOLUTION_POSTGRES_PASSWORD}
+      POSTGRES_DB: evolution_db
+    networks: [botfiscal]
+    volumes:
+      - evolution-postgres-data:/var/lib/postgresql/data
+    # Sem isso, "depends_on" só espera o container iniciar, não o Postgres
+    # aceitar conexões — a Evolution API falha na primeira tentativa e não
+    # tenta de novo sozinha (fica reiniciando em loop).
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U evolution -d evolution_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  evolution-api:
+    # Versão fixada deliberadamente (nunca "latest"). Troque só depois de revisar o changelog.
+    # Projeto da Evolution Foundation: licença Apache 2.0 com condição adicional —
+    # exige um aviso visível de que o sistema usa Evolution API (ou licença
+    # comercial para removê-lo). Decisão registrada no CLAUDE.md; o aviso entra
+    # no painel na Fase 2.
+    image: evoapicloud/evolution-api:v2.3.8
+    restart: unless-stopped
+    environment:
+      AUTHENTICATION_API_KEY: ${EVOLUTION_API_KEY}
+      DATABASE_PROVIDER: postgresql
+      DATABASE_CONNECTION_URI: postgresql://evolution:${EVOLUTION_POSTGRES_PASSWORD}@evolution-postgres:5432/evolution_db?schema=evolution_api
+      DATABASE_SAVE_DATA_INSTANCE: "true"
+      # Reduz o que a Evolution API duplica do próprio WhatsApp — o histórico de
+      # conversa já fica em `mensagens`, com controle de acesso por setor.
+      DATABASE_SAVE_DATA_CHATS: "false"
+      DATABASE_SAVE_DATA_CONTACTS: "false"
+      DATABASE_SAVE_DATA_HISTORIC: "false"
+      DATABASE_SAVE_DATA_LABELS: "false"
+      # Mesmo Redis usado pela nossa fila (RQ fica no db 0); a Evolution API usa
+      # o db 1 só para cache de instância, não para sessão de login do WhatsApp.
+      CACHE_REDIS_ENABLED: "true"
+      CACHE_REDIS_URI: redis://redis:6379/1
+      CACHE_REDIS_SAVE_INSTANCES: "false"
+      # Workaround pra "stream:error code 515" no pareamento — bug conhecido e
+      # ainda não resolvido no upstream (Baileys/Evolution API), ligado a uma
+      # mudança da WhatsApp no registro de dispositivo. Ver docs/evolution-api-notes.md.
+      CONFIG_SESSION_PHONE_VERSION: "2.3000.1033773198"
+      # Webhook é configurado por instância na chamada de criação (ver
+      # docs/evolution-api-notes.md), não globalmente aqui.
+      WEBHOOK_GLOBAL_ENABLED: "false"
+    depends_on:
+      evolution-postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks: [botfiscal]
+    volumes:
+      - evolution-data:/evolution/instances
+    # Requisito de segurança: Evolution API não expõe porta nenhuma para o host.
+    # Para pareamento inicial (ler o QR code), use:
+    #   docker compose exec backend python -m scripts.parear_whatsapp
+    # (script previsto — ver docs/evolution-api-notes.md) ou uma rota autenticada
+    # do backend (prevista para a Fase 2 do painel).
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file: .env
+    depends_on: [redis, evolution-api]
+    networks: [botfiscal]
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - ./backend:/app
+
+  worker:
+    build: ./backend
+    restart: unless-stopped
+    command: ["python", "-m", "app.jobs.worker"]
+    env_file: .env
+    depends_on: [redis, evolution-api]
+    networks: [botfiscal]
+    volumes:
+      - ./backend:/app
+
+networks:
+  botfiscal:
+
+volumes:
+  redis-data:
+  evolution-data:
+  evolution-postgres-data:

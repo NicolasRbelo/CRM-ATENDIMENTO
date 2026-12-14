@@ -1,0 +1,227 @@
+.chat-pagina {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--cor-fundo);
+}
+
+.chat-topo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  row-gap: var(--espaco-2);
+  gap: var(--espaco-4);
+  padding: var(--espaco-4) var(--espaco-5);
+  background: var(--cor-superficie-elevada);
+  border-bottom: 3px solid var(--cor-linha, var(--cor-linha-fina));
+}
+
+.chat-voltar {
+  border: none;
+  background: none;
+  color: var(--cor-tinta-media);
+  font-weight: 600;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.chat-topo__identidade {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--espaco-2);
+  min-width: 140px;
+  overflow: hidden;
+}
+
+.chat-topo__identidade strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.chat-topo__empresa {
+  font-size: 13px;
+  color: var(--cor-tinta-media);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.chat-topo__acoes {
+  display: flex;
+  gap: var(--espaco-2);
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.chat-acao-secundaria,
+.chat-acao-perigo {
+  border: 1px solid var(--cor-linha-fina-forte);
+  background: var(--cor-superficie);
+  font-size: 13px;
+  font-weight: 600;
+  padding: var(--espaco-2) var(--espaco-3);
+  border-radius: var(--raio);
+}
+
+.chat-acao-perigo {
+  color: var(--cor-perigo);
+  border-color: var(--cor-perigo);
+}
+
+.chat-acao-perigo:hover {
+  background: var(--cor-perigo-fundo);
+}
+
+.chat-mensagens {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--espaco-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.chat-sem-mensagens {
+  margin: var(--espaco-6) auto;
+  color: var(--cor-tinta-fraca);
+  font-size: 13px;
+  text-align: center;
+}
+
+.balao {
+  max-width: 68%;
+  padding: var(--espaco-2) var(--espaco-3);
+  border-radius: var(--raio);
+  position: relative;
+}
+
+.balao--cliente {
+  align-self: flex-start;
+  background: var(--cor-superficie-elevada);
+  border: 1px solid var(--cor-linha-fina);
+}
+
+.balao--equipe {
+  align-self: flex-end;
+  background: var(--cor-linha, var(--cor-acao));
+  color: var(--cor-superficie);
+}
+
+.balao__texto {
+  margin: 0;
+  font-size: 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.balao__imagem-link {
+  display: block;
+}
+
+.balao__imagem {
+  display: block;
+  max-width: 100%;
+  max-height: 260px;
+  border-radius: calc(var(--raio) - 2px);
+  margin-bottom: var(--espaco-1);
+}
+
+.balao__documento {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  color: inherit;
+  margin-bottom: var(--espaco-1);
+  word-break: break-word;
+}
+
+.balao__hora {
+  display: block;
+  margin-top: var(--espaco-1);
+  font-size: 11px;
+  opacity: 0.65;
+  text-align: right;
+}
+
+.chat-compositor-area {
+  background: var(--cor-superficie-elevada);
+  border-top: 1px solid var(--cor-linha-fina);
+}
+
+.chat-erro-envio {
+  max-width: 720px;
+  margin: var(--espaco-3) auto 0;
+  padding: 0 var(--espaco-5);
+  color: var(--cor-perigo);
+  font-size: 13px;
+}
+
+.chat-compositor {
+  display: flex;
+  gap: var(--espaco-3);
+  padding: var(--espaco-4) var(--espaco-5);
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.chat-compositor input[type="text"] {
+  flex: 1;
+  border: 1px solid var(--cor-linha-fina-forte);
+  border-radius: var(--raio);
+  padding: var(--espaco-3);
+}
+
+.chat-compositor input[type="text"]:focus {
+  outline: 2px solid var(--cor-acao);
+  outline-offset: 1px;
+}
+
+.chat-compositor__arquivo-oculto {
+  display: none;
+}
+
+.chat-compositor__anexar {
+  border: 1px solid var(--cor-linha-fina-forte);
+  background: var(--cor-superficie);
+  border-radius: var(--raio);
+  font-size: 16px;
+  padding: 0 var(--espaco-3);
+  flex-shrink: 0;
+}
+
+.chat-compositor__anexar:disabled {
+  opacity: 0.5;
+}
+
+.chat-compositor button[type="submit"] {
+  border: none;
+  background: var(--cor-acao);
+  color: var(--cor-superficie);
+  font-weight: 600;
+  padding: 0 var(--espaco-5);
+  border-radius: var(--raio);
+}
+
+.chat-compositor button[type="submit"]:disabled {
+  opacity: 0.5;
+}
+
+.chat-somente-leitura {
+  text-align: center;
+  padding: var(--espaco-4);
+  color: var(--cor-tinta-fraca);
+  font-size: 13px;
+  background: var(--cor-superficie-elevada);
+  border-top: 1px solid var(--cor-linha-fina);
+  margin: 0;
+}

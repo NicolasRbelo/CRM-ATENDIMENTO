@@ -1,0 +1,67 @@
+.rail-linhas {
+  width: 208px;
+  flex-shrink: 0;
+  background: var(--cor-superficie-elevada);
+  border-right: 1px solid var(--cor-linha-fina);
+  padding: var(--espaco-4) 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ferramenta é desktop-first (uso prolongado, ver PRODUCT.md); em telas
+   estreitas o rail de rede (contexto, não navegação — o atendente só atua na
+   própria linha) cede espaço pra fila em si, que é o que importa ali. */
+@media (max-width: 640px) {
+  .rail-linhas {
+    display: none;
+  }
+}
+
+.rail-linhas__item {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  padding: var(--espaco-2) var(--espaco-4);
+  color: var(--cor-tinta-fraca);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rail-linhas__traco {
+  width: 4px;
+  height: 20px;
+  border-radius: 2px;
+  background: var(--cor-linha);
+  opacity: 0.35;
+  flex-shrink: 0;
+}
+
+.rail-linhas__nome {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rail-linhas__item--ativa {
+  color: var(--cor-tinta);
+  background: var(--cor-fundo);
+}
+
+.rail-linhas__item--ativa .rail-linhas__traco {
+  opacity: 1;
+}
+
+.rail-linhas__contagem {
+  background: var(--cor-linha);
+  color: var(--cor-superficie);
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+}

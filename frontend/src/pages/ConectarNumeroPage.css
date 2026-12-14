@@ -1,0 +1,107 @@
+.conectar-pagina {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--cor-fundo);
+}
+
+.conectar-topo {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-4);
+  padding: var(--espaco-4) var(--espaco-5);
+  background: var(--cor-superficie-elevada);
+  border-bottom: 1px solid var(--cor-linha-fina);
+}
+
+.conectar-voltar {
+  border: none;
+  background: none;
+  color: var(--cor-tinta-media);
+  font-weight: 600;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.conectar-corpo {
+  flex: 1;
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--espaco-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-4);
+}
+
+.conectar-aviso {
+  margin: 0;
+  padding: var(--espaco-3) var(--espaco-4);
+  background: var(--cor-perigo-fundo);
+  color: var(--cor-perigo);
+  border-radius: var(--raio);
+  font-size: 13px;
+}
+
+.conectar-status {
+  margin: 0;
+  font-size: 14px;
+  color: var(--cor-tinta-media);
+}
+
+.conectar-status--aberta {
+  color: var(--linha-fiscal);
+}
+
+.conectar-status--fechada {
+  color: var(--cor-perigo);
+}
+
+.conectar-status__motivo {
+  color: var(--cor-tinta-fraca);
+  font-size: 13px;
+}
+
+.conectar-gerar {
+  align-self: flex-start;
+  border: none;
+  background: var(--cor-acao);
+  color: var(--cor-superficie);
+  font-weight: 600;
+  padding: var(--espaco-3) var(--espaco-5);
+  border-radius: var(--raio);
+}
+
+.conectar-gerar:disabled {
+  opacity: 0.5;
+}
+
+.conectar-erro {
+  color: var(--cor-perigo);
+  font-size: 13px;
+  margin: 0;
+}
+
+.conectar-qrcode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-3);
+  padding: var(--espaco-5);
+  background: var(--cor-superficie-elevada);
+  border: 1px solid var(--cor-linha-fina);
+  border-radius: var(--raio);
+}
+
+.conectar-qrcode img {
+  width: 240px;
+  height: 240px;
+  image-rendering: pixelated;
+}
+
+.conectar-qrcode p {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--cor-tinta-media);
+}

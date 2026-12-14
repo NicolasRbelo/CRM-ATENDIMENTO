@@ -1,0 +1,92 @@
+.estacao {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-4);
+  padding: var(--espaco-4) var(--espaco-5);
+  border-bottom: 1px solid var(--cor-linha-fina);
+  background: var(--cor-superficie);
+  transition: background-color 120ms ease;
+}
+
+.estacao:first-child {
+  border-top: 1px solid var(--cor-linha-fina);
+}
+
+.estacao:hover {
+  background: var(--cor-superficie-elevada);
+}
+
+.estacao__marcador {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cor-linha, var(--cor-tinta-fraca));
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cor-linha, var(--cor-tinta-fraca)) 18%, transparent);
+}
+
+.estacao__corpo {
+  flex: 1;
+  min-width: 0;
+}
+
+.estacao__linha-principal {
+  display: flex;
+  align-items: baseline;
+  gap: var(--espaco-2);
+}
+
+.estacao__nome {
+  font-weight: 600;
+  color: var(--cor-tinta);
+}
+
+.estacao__empresa {
+  color: var(--cor-tinta-media);
+  font-size: 13px;
+}
+
+.estacao__preview {
+  color: var(--cor-tinta-fraca);
+  font-size: 13px;
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.estacao__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--espaco-2);
+  flex-shrink: 0;
+}
+
+.estacao__tempo {
+  font-size: 12px;
+  color: var(--cor-tinta-fraca);
+}
+
+.estacao__aviso-responsavel {
+  font-size: 11px;
+  color: var(--cor-perigo);
+  background: var(--cor-perigo-fundo);
+  padding: 2px 6px;
+  border-radius: var(--raio);
+  white-space: nowrap;
+}
+
+.estacao__acao {
+  border: none;
+  background: var(--cor-acao);
+  color: var(--cor-superficie);
+  font-weight: 600;
+  font-size: 13px;
+  padding: var(--espaco-2) var(--espaco-4);
+  border-radius: var(--raio);
+}
+
+.estacao__acao:hover {
+  background: var(--cor-acao-hover);
+}

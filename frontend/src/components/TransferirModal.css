@@ -1,0 +1,70 @@
+.transferir-modal__fundo {
+  position: fixed;
+  inset: 0;
+  background: rgba(22, 34, 44, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.transferir-modal {
+  background: var(--cor-superficie-elevada);
+  border-radius: var(--raio);
+  border: 1px solid var(--cor-linha-fina-forte);
+  padding: var(--espaco-6);
+  width: 360px;
+  max-width: calc(100vw - var(--espaco-5) * 2);
+}
+
+.transferir-modal__titulo {
+  margin: 0 0 var(--espaco-1);
+  font-size: 17px;
+}
+
+.transferir-modal__ajuda {
+  margin: 0 0 var(--espaco-4);
+  font-size: 13px;
+  color: var(--cor-tinta-media);
+}
+
+.transferir-modal__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.transferir-modal__item {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  border: 1px solid var(--cor-linha-fina);
+  background: var(--cor-superficie);
+  border-radius: var(--raio);
+  padding: var(--espaco-3) var(--espaco-4);
+  font-weight: 600;
+  text-align: left;
+}
+
+.transferir-modal__item:hover {
+  border-color: var(--cor-linha-fina-forte);
+  background: var(--cor-fundo);
+}
+
+.transferir-modal__traco {
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--cor-linha);
+  flex-shrink: 0;
+}
+
+.transferir-modal__cancelar {
+  margin-top: var(--espaco-4);
+  border: none;
+  background: none;
+  color: var(--cor-tinta-media);
+  font-size: 13px;
+}

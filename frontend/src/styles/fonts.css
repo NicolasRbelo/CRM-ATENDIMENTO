@@ -1,0 +1,28 @@
+/* Autohospedado — subset "latin" cobre acentuação do português (á é í ó ú â
+   ê ô ã õ ç à). Arquivos em /public/fonts/, baixados do Google Fonts (sem
+   depender do CDN deles em runtime, importante pra uma ferramenta de uso
+   prolongado). Inter é variável: um arquivo cobre os 4 pesos usados. */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-500-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-600-latin.woff2") format("woff2");
+}

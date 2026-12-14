@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+*.db
+.venv/
+venv/
+.env
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+node_modules/
+dist/
+build/
+.DS_Store
+evolution-data/
+minio-data/
+qrcode_whatsapp.png
+
+# Ferramentas/config específicas do assistente — não fazem parte do app
+CLAUDE.md
+.claude/
+.impeccable/
