@@ -21,6 +21,13 @@ def create_app(settings: type[Settings] = Settings) -> FastAPI:
         allow_headers=["*"],
     )
 
+    @app.get("/")
+    def raiz() -> dict:
+        # Sem rota nenhuma em "/" antes disso, o health check do Render (e
+        # qualquer outro monitor simples) batia aqui e recebia 404 — o deploy
+        # nunca ficava "live" mesmo com o app respondendo normal nas outras rotas.
+        return {"status": "ok", "app": "Bot-Fiscal"}
+
     if not settings.TESTING:
         init_engine(settings.DATABASE_URL)
         init_redis(settings.REDIS_URL)
